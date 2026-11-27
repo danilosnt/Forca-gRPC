@@ -1,0 +1,65 @@
+/* O boneco: usado no mascote da entrada e na forca da sala. */
+
+.contorno {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contorno.grosso { stroke-width: 11; }
+
+.pele, .calca {
+  fill: none;
+  stroke-linecap: round;
+}
+.pele { stroke: var(--pele); stroke-width: 6; }
+.calca { stroke: var(--calca); stroke-width: 6.5; }
+
+.sapato { fill: var(--tinta); }
+.mao { fill: var(--pele); stroke: var(--tinta); stroke-width: 3; }
+.camisa { fill: var(--camisa); stroke: var(--tinta); stroke-width: 3.5; }
+.gola { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+.cabeca-base { fill: var(--pele); stroke: var(--tinta); stroke-width: 3.5; }
+
+.traco {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.olhos circle, .pupila circle { fill: var(--tinta); }
+.forca .branco, .mascote .branco { fill: #fff; stroke: var(--tinta); stroke-width: 2; }
+.boca { fill: var(--tinta); }
+.lingua { fill: #ff7a9c; stroke: var(--tinta); stroke-width: 1.5; }
+.bochechas circle { fill: #ff8fab; opacity: 0.75; }
+.suor { fill: #7fd8ff; stroke: var(--tinta); stroke-width: 1.5; }
+.sombra { fill: rgba(31, 18, 53, 0.25); }
+
+/* Piscar e acenar. */
+.olhos, .m-olhos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 4.6s infinite;
+}
+.suor {
+  transform-box: fill-box;
+  animation: pingar 1.3s ease-in infinite;
+}
+
+/* ---------- mascote da entrada ---------- */
+
+.mascote {
+  position: absolute;
+  top: -105px;
+  right: 24px;
+  width: 92px;
+  pointer-events: none;
+}
+.mascote svg { display: block; width: 100%; overflow: visible; }
+.mascote .acenando {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: acenar 1.4s ease-in-out infinite;
+}
+.mascote.pulinho { animation: pulinho 0.5s ease-out; }

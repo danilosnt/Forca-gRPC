@@ -17,8 +17,9 @@ sis-dis/
 │   └── src/
 │       ├── main.js              ponto de entrada
 │       ├── api/                 stub do cliente RPC
-│       ├── ui/                  telas do lobby e da sala
-│       └── styles/              estilos
+│       ├── ui/                  telas (entrada, lobby, sala), forca, teclado, sons e efeitos
+│       ├── dados/               apelidos, nomes de sala e palavras para sortear
+│       └── styles/              estilos, um arquivo por parte da interface
 ├── deploy/forca-deploy.sh   script de deploy executado na VPS
 ├── .github/workflows/       CI/CD (testes e deploy)
 └── docker-compose.yml       sobe API e interface juntas (deploy)

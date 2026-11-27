@@ -1,0 +1,111 @@
+/* Animações de todas as telas. */
+
+.tela.chegando { animation: chegando 0.4s ease-out; }
+.avatar.pulando { animation: pulando 0.45s ease-out; }
+input.tremor { animation: tremor 0.4s ease-out; }
+
+@keyframes chegando { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes quicar {
+  0%, 55%, 100% { transform: translateY(0) rotate(var(--r)); }
+  25% { transform: translateY(-14px) rotate(calc(var(--r) * -1)); }
+  40% { transform: translateY(2px) rotate(var(--r)); }
+}
+
+@keyframes surgir {
+  0% { opacity: 0; transform: scale(0.3); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes surgir-grande {
+  0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+  100% { transform: none; }
+}
+
+@keyframes virar { from { transform: rotateX(90deg) scale(0.85); } to { transform: rotateX(0) scale(1); } }
+@keyframes onda { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px) rotate(-4deg); } }
+
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px) rotate(-1deg); }
+  30% { transform: translateX(8px) rotate(1deg); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes tremor {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes pulando { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 70% { transform: scale(0.95); } }
+@keyframes pulando-leve { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } }
+@keyframes brilho-campo { 0% { background-color: var(--amarelo-claro); } 100% { background-color: #fff; } }
+
+@keyframes quebrar {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.4) rotate(-14deg); }
+  60% { transform: scale(0.7) rotate(10deg); }
+  100% { transform: scale(0.82); }
+}
+
+@keyframes balanco-leve { 0%, 100% { transform: rotate(1.2deg); } 50% { transform: rotate(-1.2deg); } }
+@keyframes balanco-forte { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+@keyframes tremedeira { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.2px); } 75% { transform: translateX(1.2px); } }
+@keyframes pulo { from { transform: translateY(22px); } to { transform: translateY(2px); } }
+@keyframes piscar { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes pingar { 0% { opacity: 0; transform: translateY(-2px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(9px); } }
+@keyframes acenar { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(16deg); } }
+@keyframes pulinho { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-18px); } }
+
+@keyframes pontinho { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-6px); } }
+@keyframes chamar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+@keyframes trocando { from { opacity: 0.4; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes vez {
+  0%, 100% { box-shadow: 0 5px 0 var(--tinta), 0 0 0 0 rgba(255, 210, 63, 0.9); }
+  50% { box-shadow: 0 5px 0 var(--tinta), 0 0 0 6px rgba(255, 210, 63, 0.9); }
+}
+
+@keyframes descer { from { opacity: 0; transform: translateY(-24px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes sumir { to { opacity: 0; transform: translateY(-16px) scale(0.95); } }
+
+@keyframes subir { from { transform: translateY(0) rotate(0); } to { transform: translateY(-140vh) rotate(var(--giro)); } }
+@keyframes nuvem { from { transform: translateX(-35cqw); } to { transform: translateX(120cqw); } }
+@keyframes brilhar { from { opacity: 0.55; } to { opacity: 1; } }
+
+@keyframes flutuar {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  20% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-36px) scale(1); }
+}
+@keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }
+@keyframes pulsar-ponto {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 138, 74, 0.6); }
+  70% { box-shadow: 0 0 0 6px rgba(15, 138, 74, 0); }
+}
+@keyframes pular-grilo {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-14px) rotate(-12deg); }
+  55% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes emoji-pop {
+  0% { transform: scale(0) rotate(-30deg); }
+  70% { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Quem pede menos movimento no sistema vê a interface sem animações. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .fundo-letras { display: none; }
+}

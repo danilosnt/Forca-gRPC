@@ -1,0 +1,153 @@
+/* Lobby: barra do topo, criação de sala e lista de salas. */
+
+.tela-lobby { max-width: 1000px; }
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.barra-direita { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.logo-mini { display: flex; gap: 4px; }
+.logo-mini span {
+  width: 30px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--amarelo);
+  border: 3px solid var(--tinta);
+  border-radius: 9px;
+  box-shadow: 0 3px 0 var(--tinta);
+}
+.logo-mini span:nth-child(2) { background: var(--rosa); transform: rotate(4deg); }
+.logo-mini span:nth-child(3) { background: var(--verde); transform: rotate(-3deg); }
+.logo-mini span:nth-child(4) { background: var(--azul); transform: rotate(5deg); }
+.logo-mini span:nth-child(5) { background: var(--laranja); transform: rotate(-4deg); }
+
+.eu-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 14px 4px 4px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+#lobby-apelido { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.lobby-grade {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cartao-criar { display: grid; gap: 12px; }
+.cartao-criar h2 { font-size: 1.45rem; }
+.texto-apoio { margin-top: -6px; color: var(--apagado); }
+#nome-sala.pulando { animation: brilho-campo 0.6s ease-out; }
+
+.salas-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.salas-topo h2 { font-size: 1.6rem; text-shadow: 0 3px 0 var(--tinta); }
+.contagem { font-weight: 600; opacity: 0.9; }
+
+.lista-salas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sala-cartao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 var(--tinta);
+  transition: transform 0.15s;
+}
+.sala-cartao:hover { transform: translateY(-3px) rotate(-0.6deg); }
+.sala-cartao.cheia { background: #ece6f6; }
+.sala-cartao.surgindo { animation: surgir 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+.sala-avatares { display: flex; }
+.sala-avatares .avatar + .avatar { margin-left: -12px; }
+
+.sala-info { display: grid; gap: 4px; min-width: 0; }
+.sala-nome { font-size: 1.1rem; overflow-wrap: anywhere; }
+.sala-detalhe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--apagado);
+}
+.sala-detalhe > span:last-child { overflow-wrap: anywhere; }
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+.selo.aberta { background: #b9f3d2; }
+.selo.aberta::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--verde-escuro);
+  border-radius: 50%;
+  animation: pulsar-ponto 1.4s infinite;
+}
+.selo.cheia { background: #ddd5ec; }
+
+.vazio {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 34px 20px;
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+}
+.vazio-emoji { font-size: 3rem; animation: pular-grilo 1.7s ease-in-out infinite; }
+.vazio strong { font-size: 1.25rem; }
+
+@media (max-width: 760px) {
+  .lobby-grade { grid-template-columns: 1fr; }
+  .logo-mini span { width: 26px; height: 30px; font-size: 1.05rem; }
+}
+
+@media (max-width: 380px) {
+  .logo-mini span:nth-child(n + 2) { display: none; }
+}
