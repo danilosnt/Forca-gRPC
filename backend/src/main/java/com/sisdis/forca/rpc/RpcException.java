@@ -1,6 +1,5 @@
 package com.sisdis.forca.rpc;
 
-/** Falha de um método remoto, devolvida ao cliente no campo "error". */
 public class RpcException extends RuntimeException {
     private final CodigoErro codigo;
 

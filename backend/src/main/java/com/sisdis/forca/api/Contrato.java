@@ -2,7 +2,6 @@ package com.sisdis.forca.api;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-/** Parâmetros e retornos dos métodos remotos. */
 final class Contrato {
     private Contrato() {
     }

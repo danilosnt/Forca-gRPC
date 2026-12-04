@@ -8,15 +8,6 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-/**
- * Uma sala de 2 jogadores.
- *
- * <p>Concorrência: cada sala tem sua própria trava, e todo acesso ao estado
- * passa por {@link #protegido}. Chamadas na mesma sala são executadas uma por
- * vez; salas diferentes rodam em paralelo. As notificações entram na fila de
- * saída de cada cliente com a trava presa, para que cheguem na ordem em que os
- * estados aconteceram. {@link ClienteRemoto} nunca faz I/O na thread que chama.
- */
 final class Sala {
     private final ReentrantLock trava = new ReentrantLock();
 

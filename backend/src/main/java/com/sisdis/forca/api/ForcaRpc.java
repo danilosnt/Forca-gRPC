@@ -1,5 +1,9 @@
 package com.sisdis.forca.api;
 
+import java.util.Locale;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sisdis.forca.dominio.Jogador;
 import com.sisdis.forca.dominio.Lobby;
@@ -8,15 +12,7 @@ import com.sisdis.forca.dominio.ResultadoJogada;
 import com.sisdis.forca.rpc.CodigoErro;
 import com.sisdis.forca.rpc.RpcDispatcher;
 import com.sisdis.forca.rpc.RpcException;
-import java.util.Locale;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
-/**
- * Interface remota do servidor: registra os métodos que o cliente pode chamar.
- *
- * <p>O jogador vem da conexão, nunca dos parâmetros: um cliente não finge ser outro.
- */
 final class ForcaRpc {
     private final Lobby lobby;
     private final RpcDispatcher<Conexao> dispatcher;

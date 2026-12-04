@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
-/** Servidor WebSocket: cada conexão é atendida pelas threads do Jetty, em paralelo. */
 public final class ServidorRpc {
     private static final long INTERVALO_PING_SEGUNDOS = 20;
     private static final Duration TEMPO_MAXIMO_OCIOSO = Duration.ofSeconds(60);
@@ -45,7 +44,6 @@ public final class ServidorRpc {
 
     private void configurar(WsConfig ws) {
         ws.onConnect(ctx -> {
-            // O ping mantém a conexão ativa; quem caiu não responde e expira.
             ctx.enableAutomaticPings(INTERVALO_PING_SEGUNDOS, TimeUnit.SECONDS);
             conexoes.put(ctx.sessionId(), new Conexao(ctx, json));
         });

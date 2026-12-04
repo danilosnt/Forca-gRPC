@@ -7,11 +7,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * Regras de uma rodada. Não sabe nada de rede nem de salas.
- *
- * <p>Não é thread-safe: quem protege o acesso é a {@link Sala} dona da rodada.
- */
 public final class Forca {
     public static final int MAX_ERROS = 6;
 
@@ -36,7 +31,6 @@ public final class Forca {
         this.dica = dica;
     }
 
-    /** "Ação" vira "ACAO": palpites ignoram acentos e cedilha. */
     static String normalizar(String texto) {
         String decomposto = Normalizer.normalize(texto, Normalizer.Form.NFD);
         return ACENTOS.matcher(decomposto).replaceAll("").toUpperCase(Locale.ROOT);
@@ -113,7 +107,6 @@ public final class Forca {
         return dica;
     }
 
-    /** Uma posição por caractere, com null nas letras ainda não descobertas. O hífen já vem visível. */
     public List<String> mascara() {
         return palavra.codePoints()
                 .mapToObj(Character::toString)

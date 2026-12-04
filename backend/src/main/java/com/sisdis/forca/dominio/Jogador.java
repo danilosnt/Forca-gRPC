@@ -1,6 +1,5 @@
 package com.sisdis.forca.dominio;
 
-/** Jogador conectado. Só a thread da sua própria conexão troca a sala dele. */
 public final class Jogador {
     private final String apelido;
     private final ClienteRemoto cliente;

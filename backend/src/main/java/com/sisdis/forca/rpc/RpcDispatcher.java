@@ -13,15 +13,8 @@ import java.util.function.Function;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Skeleton do servidor: interpreta mensagens JSON-RPC 2.0, encontra o método
- * registrado, converte os parâmetros e monta a resposta.
- *
- * <p>Os métodos são registrados antes de o servidor iniciar. Depois disso o
- * mapa só é lido, por isso pode ser usado por várias threads sem trava.
- *
- * @param <C> contexto da chamada, por exemplo a conexão do cliente
- */
+@param <C>
+
 public final class RpcDispatcher<C> {
     private static final Logger LOG = LoggerFactory.getLogger(RpcDispatcher.class);
 
@@ -40,7 +33,6 @@ public final class RpcDispatcher<C> {
         metodos.put(nome, (contexto, params) -> metodo.apply(contexto));
     }
 
-    /** Processa uma mensagem e devolve a resposta, que não existe para notificações. */
     public Optional<String> processar(String texto, C contexto) {
         JsonNode mensagem;
         try {
@@ -54,7 +46,6 @@ public final class RpcDispatcher<C> {
             return Optional.of(erro(id, CodigoErro.REQUISICAO_INVALIDA, "Requisição inválida."));
         }
 
-        // Sem "id" é notificação: executa, mas o protocolo proíbe responder.
         boolean notificacao = !mensagem.has("id");
         JsonNode id = mensagem.path("id");
         String nome = mensagem.get("method").asText();

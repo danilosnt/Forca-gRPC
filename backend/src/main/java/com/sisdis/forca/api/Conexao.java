@@ -14,10 +14,6 @@ import java.util.concurrent.RejectedExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Uma conexão WebSocket. Funciona como stub do cliente no servidor: transforma
- * as chamadas de {@link ClienteRemoto} em notificações JSON-RPC.
- */
 final class Conexao implements ClienteRemoto {
     private static final Logger LOG = LoggerFactory.getLogger(Conexao.class);
 
@@ -67,14 +63,6 @@ final class Conexao implements ClienteRemoto {
         notificar("sala.aviso", new Aviso(mensagem));
     }
 
-    /**
-     * Só coloca a mensagem na fila de saída, sem nenhum I/O nesta thread.
-     *
-     * <p>Quem chama pode estar com a trava de uma sala. Se o envio acontecesse aqui, uma
-     * falha faria o Jetty rodar o onClose nesta mesma thread, com a trava presa, e isso
-     * causa deadlock com a publicação do lobby. A fila também preserva a ordem das
-     * mensagens e impede que um cliente lento segure a sala.
-     */
     void enviar(String mensagem) {
         try {
             filaDeSaida.execute(() -> escrever(mensagem));
@@ -92,7 +80,7 @@ final class Conexao implements ClienteRemoto {
             if (contexto.session.isOpen()) {
                 contexto.send(mensagem);
             }
-        } catch (Exception e) { // o Javalin, em Kotlin, lança IOException sem declarar
+        } catch (Exception e) { 
             LOG.debug("Falha ao enviar: o cliente caiu e o onClose vai removê-lo", e);
         }
     }

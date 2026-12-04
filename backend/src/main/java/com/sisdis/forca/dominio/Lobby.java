@@ -8,20 +8,12 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Jogadores conectados e salas abertas.
- *
- * <p>Concorrência: as coleções são concorrentes e cada {@link Sala} protege o
- * próprio estado. A ordem das travas é sempre publicação do lobby, depois sala,
- * e o lobby só publica depois de soltar a trava da sala, o que evita deadlock.
- */
 public final class Lobby {
     private final Set<Jogador> jogadores = ConcurrentHashMap.newKeySet();
     private final Map<String, Sala> salas = new ConcurrentHashMap<>();
     private final Set<String> nomesEmUso = ConcurrentHashMap.newKeySet();
     private final AtomicInteger proximoNumero = new AtomicInteger(1);
 
-    /** Sem ela, uma lista antiga poderia chegar ao cliente depois de uma mais nova. */
     private final Object travaPublicacao = new Object();
 
     public Jogador entrar(ClienteRemoto cliente, String apelidoBruto) {

@@ -2,7 +2,6 @@ package com.sisdis.forca.dominio;
 
 import java.util.List;
 
-/** Estado da sala do ponto de vista de um jogador. */
 public record VisaoSala(
         String id,
         String nome,
