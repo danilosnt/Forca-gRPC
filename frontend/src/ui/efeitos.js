@@ -1,4 +1,4 @@
-// Efeitos visuais: animações de CSS sob demanda, confete, textos flutuantes e o fundo de letras.
+// Efeitos visuais: animações de CSS sob demanda, confete e textos flutuantes.
 
 export const reduzMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -31,7 +31,7 @@ export function flutuar(alvo, texto) {
 const CORES_CONFETE = ['#ffd23f', '#ff6fa5', '#3ddc84', '#47c6ff', '#ff9f43', '#b69cff', '#ffffff'];
 
 // Dois canhões de confete, um em cada canto de baixo da tela.
-export function confete({ quantidade = 170, duracao = 3600 } = {}) {
+export function confete({ quantidade = 120, duracao = 3200 } = {}) {
   if (reduzMovimento()) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'confete';
@@ -90,21 +90,4 @@ export function confete({ quantidade = 170, duracao = 3600 } = {}) {
     else canvas.remove();
   }
   requestAnimationFrame(quadro);
-}
-
-// Letras gigantes e transparentes que sobem devagar no fundo da página.
-export function montarFundo() {
-  const fundo = document.querySelector('.fundo-letras');
-  if (!fundo || reduzMovimento()) return;
-  const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  for (let i = 0; i < 18; i += 1) {
-    const letra = document.createElement('span');
-    letra.textContent = alfabeto[Math.floor(Math.random() * alfabeto.length)];
-    letra.style.left = `${(i / 18) * 100 + Math.random() * 4}%`;
-    letra.style.setProperty('--tamanho', `${2.5 + Math.random() * 4.5}rem`);
-    letra.style.setProperty('--duracao', `${22 + Math.random() * 26}s`);
-    letra.style.setProperty('--atraso', `${-Math.random() * 48}s`);
-    letra.style.setProperty('--giro', `${(Math.random() - 0.5) * 140}deg`);
-    fundo.append(letra);
-  }
 }

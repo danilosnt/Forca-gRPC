@@ -75,7 +75,7 @@ function preencherJogador(cartao, jogador, souEu) {
 
   pintarAvatar(avatar, jogador.apelido);
   nome.textContent = jogador.apelido;
-  const funcao = jogador.papel === 'definidor' ? '✏️ escolhe' : '🔍 adivinha';
+  const funcao = jogador.papel === 'definidor' ? 'escolhe' : 'adivinha';
   papel.replaceChildren(...(souEu ? [el('span', { classe: 'voce', texto: 'você · ' })] : []), funcao);
 
   const pontosAntes = anterior?.placar.find((j) => j.apelido === jogador.apelido)?.pontos;
@@ -90,50 +90,44 @@ function preencherJogador(cartao, jogador, souEu) {
   cartao.classList.toggle('da-vez', daVez);
 }
 
+// [texto, tom]: o tom pinta o ponto ao lado da frase (vez, espera, alerta, vitoria, derrota).
 function textoStatus() {
   const { fase, papel, rodada } = sala;
   const nome = nomeAdversario();
   if (fase === 'definindo') {
-    if (papel === 'adivinhador') return ['🤔', `${nome} está escolhendo a palavra…`, 'espera'];
+    if (papel === 'adivinhador') return [`${nome} está escolhendo a palavra…`, 'espera'];
     return sala.placar.length < 2
-      ? ['✏️', 'Escolha a palavra secreta enquanto seu amigo não chega.', 'vez']
-      : ['✏️', 'Sua vez de escolher a palavra secreta!', 'vez'];
+      ? ['Escolha a palavra enquanto seu amigo não chega.', 'vez']
+      : ['Sua vez de escolher a palavra.', 'vez'];
   }
-  if (fase === 'aguardando') return ['⏳', 'Palavra pronta! Agora é só esperar alguém entrar.', 'espera'];
+  if (fase === 'aguardando') return ['Palavra pronta. Esperando alguém entrar…', 'espera'];
   if (fase === 'jogando') {
-    if (papel === 'definidor') return ['👀', `${nome} está tentando adivinhar sua palavra…`, 'espera'];
+    if (papel === 'definidor') return [`${nome} está tentando adivinhar…`, 'espera'];
     return rodada.maxErros - rodada.erros === 1
-      ? ['😱', 'Última vida! Pense bem antes de chutar.', 'alerta']
-      : ['🎯', 'Sua vez! Escolha uma letra.', 'vez'];
+      ? ['Última vida! Pense bem.', 'alerta']
+      : ['Sua vez: escolha uma letra.', 'vez'];
   }
   const adivinhou = rodada.resultado === 'vitoria';
   if (papel === 'adivinhador') {
-    return adivinhou ? ['🎉', 'Você acertou a palavra!', 'vitoria'] : ['😵', 'Enforcado! Não foi dessa vez.', 'derrota'];
+    return adivinhou ? ['Você acertou a palavra!', 'vitoria'] : ['Enforcado! Não foi dessa vez.', 'derrota'];
   }
-  return adivinhou ? ['😅', `${nome} descobriu sua palavra.`, 'derrota'] : ['🏆', `${nome} não adivinhou. Ponto seu!`, 'vitoria'];
+  return adivinhou ? [`${nome} descobriu sua palavra.`, 'derrota'] : [`${nome} não adivinhou. Ponto seu!`, 'vitoria'];
 }
 
 function desenharStatus() {
-  const [icone, texto, tom] = textoStatus();
+  const [texto, tom] = textoStatus();
   const status = $('status');
   const mudou = status.dataset.texto !== texto;
   status.className = `status ${tom}`;
-  status.querySelector('.status-icone').textContent = icone;
   status.querySelector('.status-texto').textContent = texto;
   status.dataset.texto = texto;
   if (mudou) animar(status, 'trocando');
 }
 
-function desenharEspera(adversarioEscolhendo, acabouDeAparecer) {
-  if (adversarioEscolhendo) {
-    pintarAvatar($('espera-avatar'), nomeAdversario());
-    $('espera-texto').textContent = `${nomeAdversario()} está pensando numa palavra…`;
-    if (acabouDeAparecer) $('espera-dica').textContent = `💡 ${sortear(DICAS_DE_JOGO)}`;
-  } else {
-    pintarAvatar($('espera-avatar'), '');
-    $('espera-texto').textContent = 'Esperando um adversário entrar na sala…';
-    $('espera-dica').textContent = 'Enquanto isso, mande o link abaixo para um amigo.';
-  }
+// Enquanto o adversário escolhe a palavra: o avatar dele "pensando" e uma dica de jogo.
+function desenharEspera(acabouDeAparecer) {
+  pintarAvatar($('espera-avatar'), nomeAdversario());
+  if (acabouDeAparecer) $('espera-dica').textContent = sortear(DICAS_DE_JOGO);
 }
 
 function prepararConvite() {
@@ -162,9 +156,8 @@ function desenharMesa(eventos) {
   if (escolhendo && $('form-palavra').hidden) limparFormulario();
   $('form-palavra').hidden = !escolhendo;
 
-  const comEspera = adversarioEscolhendo || fase === 'aguardando';
-  if (comEspera) desenharEspera(adversarioEscolhendo, $('espera').hidden);
-  $('espera').hidden = !comEspera;
+  if (adversarioEscolhendo) desenharEspera($('espera').hidden);
+  $('espera').hidden = !adversarioEscolhendo;
 
   $('convite').hidden = !sozinho;
   if (sozinho) prepararConvite();
@@ -255,7 +248,7 @@ export function desenharSala(nova) {
 
   if (sala.fase !== 'fim') fecharResultado();
   if (!anterior && adivinhando()) avisar('A palavra já está pronta. Boa sorte!', 'info');
-  document.title = adivinhando() ? '🎯 Sua vez! · Forca' : 'Forca';
+  document.title = adivinhando() ? 'Sua vez! · Forca' : 'Forca';
 }
 
 // ---------- fim de rodada ----------

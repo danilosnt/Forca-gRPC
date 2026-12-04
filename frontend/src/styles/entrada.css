@@ -1,77 +1,53 @@
 /* Tela de entrada: logo, mascote e apelido. */
 
 .tela-entrada {
-  max-width: 460px;
+  max-width: 440px;
   display: grid;
-  gap: 18px;
-  padding-top: max(7vh, 28px);
+  gap: 16px;
+  padding-top: max(8vh, 28px);
   text-align: center;
 }
 
-.logo { display: flex; justify-content: center; gap: 8px; }
+.logo { display: flex; justify-content: center; gap: 6px; }
 .logo span {
-  --cor: var(--amarelo);
-  --r: -5deg;
-  --i: 0;
-  width: 62px;
-  height: 70px;
+  width: 54px;
+  height: 62px;
   display: grid;
   place-items: center;
-  font-size: 2.7rem;
+  font-size: 2.4rem;
+  font-weight: 700;
   color: var(--tinta);
-  background: var(--cor);
-  border: 4px solid var(--tinta);
-  border-radius: 16px;
-  box-shadow: 0 7px 0 var(--tinta);
-  transform: rotate(var(--r));
-  animation: quicar 2.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.14s);
+  background: var(--superficie);
+  border-radius: 14px;
+  box-shadow: inset 0 -4px 0 rgba(31, 22, 56, 0.1), 0 8px 20px rgba(16, 6, 48, 0.25);
+  transition: transform 0.2s;
+  animation: cair 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
-.logo span:nth-child(2) { --cor: var(--rosa); --r: 4deg; --i: 1; }
-.logo span:nth-child(3) { --cor: var(--verde); --r: -3deg; --i: 2; }
-.logo span:nth-child(4) { --cor: var(--azul); --r: 5deg; --i: 3; }
-.logo span:nth-child(5) { --cor: var(--laranja); --r: -4deg; --i: 4; }
-.logo span:hover { animation-play-state: paused; }
+.logo span:nth-child(2) { animation-delay: 0.06s; }
+.logo span:nth-child(3) { animation-delay: 0.12s; }
+.logo span:nth-child(4) { animation-delay: 0.18s; }
+.logo span:nth-child(5) { animation-delay: 0.24s; background: var(--destaque); }
+.logo span:hover { transform: translateY(-4px); }
 
-.slogan {
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(31, 18, 53, 0.45);
-}
+.slogan { font-size: 1.05rem; color: rgba(255, 255, 255, 0.85); }
 
 .cartao-entrada {
   display: grid;
   gap: 12px;
-  margin-top: 92px;
+  margin-top: 84px;
   text-align: left;
 }
-.cartao-entrada label { font-size: 1.05rem; font-weight: 600; }
+.cartao-entrada label { font-weight: 600; }
 
 .como-jogar {
-  display: grid;
-  gap: 8px;
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
+  max-width: 42ch;
+  margin: 4px auto 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.7);
 }
-.como-jogar li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  font-weight: 500;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  border-radius: 16px;
-}
-.como-jogar li span { font-size: 1.35rem; }
 
 @media (max-width: 520px) {
-  .logo { gap: 6px; }
-  .logo span { width: 50px; height: 58px; font-size: 2.2rem; border-width: 3px; border-radius: 13px; box-shadow: 0 6px 0 var(--tinta); }
-  .cartao-entrada { margin-top: 80px; padding: 18px; }
-  .mascote { top: -92px; width: 80px; }
+  .logo span { width: 46px; height: 54px; font-size: 2rem; border-radius: 12px; }
+  .cartao-entrada { margin-top: 76px; padding: 18px; }
+  .mascote { top: -88px; width: 80px; }
 }

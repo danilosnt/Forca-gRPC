@@ -15,7 +15,7 @@ function criarCartao(id) {
     el('div', { classe: 'sala-info' },
       el('strong', { classe: 'sala-nome' }),
       el('span', { classe: 'sala-detalhe' })),
-    el('button', { classe: 'btn', atributos: { type: 'button' } }));
+    el('button', { classe: 'btn btn-pequeno', atributos: { type: 'button' } }));
   cartao.querySelector('button').addEventListener('click', () => {
     som.tecla();
     tentar(() => api.entrarSala(id));
@@ -37,7 +37,7 @@ function atualizarCartao(cartao, { nome, jogadores, cheia }) {
   const botao = cartao.querySelector('button');
   botao.textContent = cheia ? 'Cheia' : 'Entrar';
   botao.disabled = cheia;
-  botao.classList.toggle('btn-verde', !cheia);
+  botao.classList.toggle('btn-primario', !cheia);
   botao.setAttribute('aria-label', cheia ? `A sala ${nome} está cheia` : `Entrar na sala ${nome}`);
 }
 

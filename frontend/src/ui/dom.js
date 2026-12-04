@@ -25,14 +25,10 @@ export function mostrarTela(id) {
   }
 }
 
-const ICONES = { erro: '⚠️', info: '💬', sucesso: '🎉' };
-
-// Balão de aviso no topo da tela. Some sozinho ou com um toque.
+// Aviso no topo da tela (tipo: erro, info ou sucesso). Some sozinho ou com um toque.
 export function avisar(mensagem, tipo = 'erro') {
   const caixa = $('avisos');
-  const aviso = el('div', { classe: `aviso ${tipo}` },
-    el('span', { classe: 'aviso-icone', texto: ICONES[tipo] ?? ICONES.info, atributos: { 'aria-hidden': 'true' } }),
-    el('span', { texto: mensagem }));
+  const aviso = el('div', { classe: `aviso ${tipo}`, texto: mensagem });
   caixa.append(aviso);
   while (caixa.children.length > 3) caixa.firstElementChild.remove();
 

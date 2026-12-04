@@ -51,7 +51,7 @@
 
 .mascote {
   position: absolute;
-  top: -105px;
+  top: -101px;
   right: 24px;
   width: 92px;
   pointer-events: none;
@@ -60,6 +60,6 @@
 .mascote .acenando {
   transform-box: fill-box;
   transform-origin: 0% 100%;
-  animation: acenar 1.4s ease-in-out infinite;
+  animation: acenar 1.4s ease-in-out 3; /* acena ao abrir a página e para */
 }
 .mascote.pulinho { animation: pulinho 0.5s ease-out; }

@@ -3,19 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4a1bc4">
+  <meta name="theme-color" content="#4a23b5">
   <title>Forca</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23ffd23f' stroke='%231f1235' stroke-width='5'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%231f1235'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%231f1638'%3EF%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <div class="fundo-letras" aria-hidden="true"></div>
-
   <!-- Entrada -->
   <section id="tela-entrada" class="tela tela-entrada">
     <h1 class="logo" aria-label="Forca">
       <span>F</span><span>O</span><span>R</span><span>C</span><span>A</span>
     </h1>
-    <p class="slogan">Um escolhe a palavra. O outro tenta salvar o boneco!</p>
+    <p class="slogan">Um escolhe a palavra. O outro tenta salvar o boneco.</p>
 
     <form id="form-entrada" class="cartao cartao-entrada" novalidate>
       <div class="mascote" aria-hidden="true">
@@ -40,37 +38,36 @@
       <div class="campo-com-botao">
         <span id="avatar-previa" class="avatar grande" aria-hidden="true"></span>
         <input id="apelido" maxlength="20" autocomplete="nickname" placeholder="Seu apelido" required>
-        <button id="btn-sortear-apelido" type="button" class="btn-icone" aria-label="Sortear um apelido" title="Sortear um apelido">🎲</button>
+        <button id="btn-sortear-apelido" type="button" class="btn-icone" aria-label="Sortear um apelido" title="Sortear um apelido">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle class="ponto" cx="9" cy="9" r="1.4"/><circle class="ponto" cx="15" cy="9" r="1.4"/><circle class="ponto" cx="9" cy="15" r="1.4"/><circle class="ponto" cx="15" cy="15" r="1.4"/></svg>
+        </button>
       </div>
-      <button id="btn-entrar" type="submit" class="btn btn-amarelo btn-grande">Bora jogar!</button>
+      <button id="btn-entrar" type="submit" class="btn btn-primario btn-grande">Bora jogar!</button>
     </form>
 
-    <ol class="como-jogar">
-      <li><span aria-hidden="true">🚪</span>Crie uma sala ou entre na de um amigo</li>
-      <li><span aria-hidden="true">🤫</span>Quem chega primeiro escolhe a palavra secreta</li>
-      <li><span aria-hidden="true">🔤</span>O outro chuta letras antes de 6 erros</li>
-    </ol>
+    <p class="como-jogar">Crie uma sala e chame um amigo. Um escolhe a palavra, o outro tem 6 chances para adivinhar.</p>
   </section>
 
   <!-- Lobby -->
   <section id="tela-lobby" class="tela tela-lobby" hidden>
     <header class="barra">
-      <span class="logo-mini" aria-hidden="true"><span>F</span><span>O</span><span>R</span><span>C</span><span>A</span></span>
+      <span class="marca">Forca</span>
       <div class="barra-direita">
         <span class="eu-chip"><span id="lobby-avatar" class="avatar pequeno" aria-hidden="true"></span><span id="lobby-apelido"></span></span>
-        <button type="button" class="btn-icone btn-som" aria-label="Sons"></button>
+        <button type="button" class="btn-icone btn-fantasma btn-som" aria-label="Sons"></button>
       </div>
     </header>
 
     <div class="lobby-grade">
       <form id="form-sala" class="cartao cartao-criar" novalidate>
-        <h2>Criar sala</h2>
-        <p class="texto-apoio">Dê um nome, entre e chame os amigos.</p>
+        <h2>Nova sala</h2>
         <div class="campo-com-botao">
           <input id="nome-sala" maxlength="30" placeholder="Nome da sala" aria-label="Nome da nova sala" autocomplete="off">
-          <button id="btn-sortear-sala" type="button" class="btn-icone" aria-label="Sugerir um nome" title="Sugerir um nome">🎲</button>
+          <button id="btn-sortear-sala" type="button" class="btn-icone" aria-label="Sugerir um nome" title="Sugerir um nome">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle class="ponto" cx="9" cy="9" r="1.4"/><circle class="ponto" cx="15" cy="9" r="1.4"/><circle class="ponto" cx="9" cy="15" r="1.4"/><circle class="ponto" cx="15" cy="15" r="1.4"/></svg>
+          </button>
         </div>
-        <button type="submit" class="btn btn-rosa">Criar e entrar</button>
+        <button type="submit" class="btn btn-primario">Criar e entrar</button>
       </form>
 
       <div class="salas">
@@ -82,7 +79,7 @@
         <div id="sem-salas" class="vazio">
           <span class="vazio-emoji" aria-hidden="true">🦗</span>
           <strong>Só se ouvem os grilos…</strong>
-          <span>Nenhuma sala aberta. Crie a primeira e chame a galera!</span>
+          <span>Nenhuma sala aberta. Crie a primeira e chame a galera.</span>
         </div>
       </div>
     </div>
@@ -91,9 +88,12 @@
   <!-- Sala -->
   <section id="tela-sala" class="tela tela-sala" hidden>
     <header class="barra">
-      <button id="btn-sair" type="button" class="btn btn-pequeno btn-claro"><span aria-hidden="true">←</span> <span class="rotulo">Sair</span></button>
+      <button id="btn-sair" type="button" class="btn-voltar btn-fantasma">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+        <span class="rotulo">Sair</span>
+      </button>
       <h1 id="sala-nome" class="sala-titulo"></h1>
-      <button type="button" class="btn-icone btn-som" aria-label="Sons"></button>
+      <button type="button" class="btn-icone btn-fantasma btn-som" aria-label="Sons"></button>
     </header>
 
     <div class="placar" aria-label="Placar">
@@ -116,8 +116,7 @@
           <div class="ceu" aria-hidden="true">
             <span class="estrelas"></span>
             <span class="astro"></span>
-            <span class="nuvem n1"></span>
-            <span class="nuvem n2"></span>
+            <span class="nuvem"></span>
           </div>
           <svg class="forca" viewBox="0 0 240 250" role="img" aria-labelledby="forca-titulo">
             <title id="forca-titulo">Forca</title>
@@ -163,41 +162,42 @@
       </div>
 
       <div class="painel">
-        <p id="status" class="status" role="status"><span class="status-icone" aria-hidden="true"></span><span class="status-texto"></span></p>
+        <p id="status" class="status" role="status"><span class="status-texto"></span></p>
 
         <form id="form-palavra" class="bloco" hidden novalidate>
           <div class="bloco-topo">
             <h2>Sua palavra secreta</h2>
-            <button id="btn-sortear-palavra" type="button" class="btn btn-pequeno btn-azul">🎲 Sortear</button>
+            <button id="btn-sortear-palavra" type="button" class="btn btn-pequeno btn-secundario">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle class="ponto" cx="9" cy="9" r="1.4"/><circle class="ponto" cx="15" cy="9" r="1.4"/><circle class="ponto" cx="9" cy="15" r="1.4"/><circle class="ponto" cx="15" cy="15" r="1.4"/></svg>
+              Sortear
+            </button>
           </div>
           <input id="palavra" maxlength="40" placeholder="Ex.: abacaxi ou guarda-chuva" aria-label="Palavra secreta" aria-describedby="palavra-ajuda" autocomplete="off" autocapitalize="characters" spellcheck="false">
           <div id="previa-palavra" class="palavra previa" aria-hidden="true" hidden></div>
           <p id="palavra-ajuda" class="ajuda" aria-live="polite"></p>
           <label for="dica" class="rotulo-dica">Dica <span class="opcional">(opcional)</span><span id="dica-contador" class="contador">0/60</span></label>
           <input id="dica" maxlength="60" placeholder="Ex.: Fruta" autocomplete="off">
-          <button type="submit" class="btn btn-amarelo">Pronto, pode adivinhar!</button>
+          <button type="submit" class="btn btn-primario">Pronto</button>
         </form>
 
         <div id="area-palavra" class="area-palavra" hidden>
           <div id="palavra-oculta" class="palavra" role="img"></div>
-          <p id="dica-texto" class="dica"><span aria-hidden="true">💡</span> Dica: <span id="dica-conteudo"></span></p>
+          <p id="dica-texto" class="dica">Dica: <span id="dica-conteudo"></span></p>
         </div>
 
         <div id="espera" class="bloco espera" hidden>
           <div class="espera-animacao" aria-hidden="true">
             <span id="espera-avatar" class="avatar grande"></span>
-            <span class="balao-pensando"><i></i><i></i><i></i></span>
+            <span class="pontinhos"><i></i><i></i><i></i></span>
           </div>
-          <p id="espera-texto" class="espera-texto"></p>
           <p id="espera-dica" class="ajuda"></p>
         </div>
 
         <div id="convite" class="bloco convite" hidden>
-          <strong>📣 Chame um amigo!</strong>
-          <p>Mande o link e peça para entrar na sala <b id="convite-sala"></b>.</p>
+          <p><strong>Chame um amigo:</strong> mande o link e peça para entrar na sala <b id="convite-sala"></b>.</p>
           <div class="campo-com-botao">
             <input id="convite-link" readonly aria-label="Link do jogo">
-            <button id="btn-copiar" type="button" class="btn btn-pequeno btn-azul">Copiar</button>
+            <button id="btn-copiar" type="button" class="btn btn-pequeno btn-secundario">Copiar</button>
           </div>
           <p id="convite-ajuda" class="ajuda" hidden>No mesmo Wi-Fi, troque “localhost” pelo IP deste computador.</p>
         </div>
@@ -206,17 +206,19 @@
           <p id="legenda-teclado" class="legenda" hidden></p>
           <div id="teclado" class="teclado"></div>
           <div id="chute" class="chute">
-            <button id="btn-chutar" type="button" class="btn btn-rosa btn-largo">🎯 Chutar a palavra inteira</button>
+            <button id="btn-chutar" type="button" class="btn btn-secundario btn-largo">Chutar a palavra inteira</button>
             <form id="form-arriscar" class="form-chute" hidden novalidate>
               <div class="campo-com-botao">
                 <input id="palpite" maxlength="40" placeholder="Qual é a palavra?" aria-label="Seu chute" aria-describedby="chute-ajuda" autocomplete="off" autocapitalize="characters" spellcheck="false">
-                <button type="submit" class="btn btn-rosa">Chutar</button>
-                <button id="btn-cancelar-chute" type="button" class="btn-icone" aria-label="Cancelar o chute" title="Cancelar">✕</button>
+                <button type="submit" class="btn btn-primario">Chutar</button>
+                <button id="btn-cancelar-chute" type="button" class="btn-icone" aria-label="Cancelar o chute" title="Cancelar">
+                  <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+                </button>
               </div>
               <p id="chute-ajuda" class="ajuda">Se errar, perde 1 vida.</p>
             </form>
           </div>
-          <button id="btn-nova-rodada" type="button" class="btn btn-amarelo btn-largo" hidden>Próxima rodada ▶</button>
+          <button id="btn-nova-rodada" type="button" class="btn btn-primario btn-largo" hidden>Próxima rodada</button>
         </div>
       </div>
     </div>
@@ -230,8 +232,8 @@
         <div id="resultado-placar" class="resultado-placar"></div>
         <p id="resultado-proxima" class="ajuda"></p>
         <div class="resultado-botoes">
-          <button id="btn-proxima" type="button" class="btn btn-amarelo">Próxima rodada ▶</button>
-          <button id="btn-ver-tabuleiro" type="button" class="btn btn-claro">Ver a forca</button>
+          <button id="btn-proxima" type="button" class="btn btn-primario">Próxima rodada</button>
+          <button id="btn-ver-tabuleiro" type="button" class="btn btn-secundario">Ver a forca</button>
         </div>
       </div>
     </div>
