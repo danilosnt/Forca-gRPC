@@ -1,7 +1,3 @@
-// Cliente JSON-RPC 2.0 sobre WebSocket.
-// chamar() faz uma chamada remota e devolve uma Promise com o resultado;
-// registrar() expõe um método local que o servidor pode chamar.
-
 export class ClienteRpc {
   #ws = null;
   #proximoId = 1;
