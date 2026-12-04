@@ -44,7 +44,6 @@ final class Sala {
         });
     }
 
-    /** Falha se a sala estiver cheia ou se o último jogador acabou de encerrá-la. */
     void adicionar(Jogador jogador) {
         protegido(() -> {
             if (encerrada) {
@@ -60,7 +59,6 @@ final class Sala {
         });
     }
 
-    /** Devolve true se a sala ficou vazia e deve ser apagada. */
     boolean remover(Jogador jogador) {
         return protegido(() -> {
             Jogador restante = jogador == definidor ? adivinhador : definidor;
@@ -69,7 +67,6 @@ final class Sala {
                 encerrada = true;
                 return true;
             }
-            // Quem fica vira definidor e espera um novo adversário, com placar zerado.
             definidor = restante;
             adivinhador = null;
             rodada = null;
@@ -107,7 +104,7 @@ final class Sala {
         protegido(() -> {
             Fase fase = fase();
             if (fase == Fase.DEFININDO) {
-                return null; // o outro jogador clicou primeiro
+                return null;
             }
             if (fase != Fase.FIM) {
                 throw new RegraJogoException("A rodada ainda não terminou.");
@@ -171,7 +168,6 @@ final class Sala {
         return jogador == definidor ? "definidor" : "adivinhador";
     }
 
-    // A palavra só sai do servidor para quem a definiu ou depois do fim da rodada.
     private VisaoSala visaoPara(Jogador jogador) {
         List<VisaoSala.Pontuacao> pontuacoes = jogadores()
                 .map(j -> new VisaoSala.Pontuacao(j.apelido(), papelDe(j), placar.getOrDefault(j, 0)))

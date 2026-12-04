@@ -16,7 +16,6 @@ public record VisaoSala(
     public record LetraTentada(String letra, boolean acertou) {
     }
 
-    /** "palavra" é null para quem adivinha enquanto a rodada não termina. */
     public record Rodada(
             List<String> mascara,
             String dica,
