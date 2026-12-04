@@ -22,7 +22,6 @@ export const api = {
   novaRodada: () => rpc.chamar('partida.novaRodada'),
 };
 
-// Métodos que o servidor chama neste cliente.
 export function aoReceber({ lobbyAtualizado, salaAtualizada, aviso, desconectado }) {
   rpc.registrar('lobby.atualizado', ({ salas }) => lobbyAtualizado(salas));
   rpc.registrar('sala.atualizada', ({ sala }) => salaAtualizada(sala));
